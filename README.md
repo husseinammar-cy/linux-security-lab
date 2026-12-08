@@ -533,3 +533,13 @@ Developed by **Hussein Ammar**
 © 2026
 
 </div>
+
+
+<!-- author-footer -->
+---
+
+<div align="center">
+
+**Developed by [Hussein Ammar](https://github.com/husseinammr)** · حسين عمار
+
+</div>
