@@ -128,12 +128,12 @@ describe("identity and licence", () => {
   });
   test("no invented social accounts or contact details; the only external identities are the developer's GitHub, the (assumed) repository, and the upstream credit", () => {
     const hrefs = [...html.matchAll(/href="(https?:\/\/[^"]+)"/g)].map((m) => m[1]).filter((u) => !/fonts\.(googleapis|gstatic)/.test(u));
-    const allowed = ["https://github.com/husseinammr", "https://github.com/husseinammr/linux-security-lab", "https://github.com/0xfuz/linux-permission-lab"];
+    const allowed = ["https://github.com/husseinammr", "https://github.com/husseinammr/linux-security-lab", "https://github.com/husseinammr/linux-permission-lab"];
     assert.deepEqual([...new Set(hrefs)].sort(), allowed.sort());
     assert.doesNotMatch(html, /mailto:|twitter\.com|x\.com|instagram|linkedin|t\.me|telegram/i);
   });
   test("the old project's name does not appear except as attribution", () => {
-    const withoutAttribution = html.replace(/0xfuz\/linux-permission-lab/g, "").replace(/Linux Permission Lab/g, "");
+    const withoutAttribution = html.replace(/husseinammr\/linux-permission-lab/g, "").replace(/Linux Permission Lab/g, "");
     assert.doesNotMatch(withoutAttribution, /permission-lab/i);
     for (const f of ["package.json", "README.md"]) assert.doesNotMatch(read(f).replace(/Linux Permission Lab|linux-permission-lab/g, ""), /permission.lab/i, f);
   });
