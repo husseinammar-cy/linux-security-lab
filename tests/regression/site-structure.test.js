@@ -124,16 +124,16 @@ describe("identity and licence", () => {
     assert.match(html, /<meta property="og:title" content="Linux Security Lab"/);
     assert.match(html, /<meta name="description" content="Linux Security Lab/);
     assert.match(html, /<p><span data-i18n="credit\.developedBy">Developed by<\/span> <strong>Hussein Ammar<\/strong><\/p>\s*<p>GitHub: /);
-    assert.match(html, /GitHub: <a href="https:\/\/github\.com\/husseinammr"[^>]*>https:\/\/github\.com\/husseinammr<\/a>/);
+    assert.match(html, /GitHub: <a href="https:\/\/github\.com\/husseinammar-cy"[^>]*>https:\/\/github\.com\/husseinammar-cy<\/a>/);
   });
   test("no invented social accounts or contact details; the only external identities are the developer's GitHub, the (assumed) repository, and the upstream credit", () => {
     const hrefs = [...html.matchAll(/href="(https?:\/\/[^"]+)"/g)].map((m) => m[1]).filter((u) => !/fonts\.(googleapis|gstatic)/.test(u));
-    const allowed = ["https://github.com/husseinammr", "https://github.com/husseinammr/linux-security-lab", "https://github.com/husseinammr/linux-permission-lab"];
+    const allowed = ["https://github.com/husseinammar-cy", "https://github.com/husseinammar-cy/linux-security-lab", "https://github.com/husseinammar-cy/linux-permission-lab"];
     assert.deepEqual([...new Set(hrefs)].sort(), allowed.sort());
     assert.doesNotMatch(html, /mailto:|twitter\.com|x\.com|instagram|linkedin|t\.me|telegram/i);
   });
   test("the old project's name does not appear except as attribution", () => {
-    const withoutAttribution = html.replace(/husseinammr\/linux-permission-lab/g, "").replace(/Linux Permission Lab/g, "");
+    const withoutAttribution = html.replace(/husseinammar-cy\/linux-permission-lab/g, "").replace(/Linux Permission Lab/g, "");
     assert.doesNotMatch(withoutAttribution, /permission-lab/i);
     for (const f of ["package.json", "README.md"]) assert.doesNotMatch(read(f).replace(/Linux Permission Lab|linux-permission-lab/g, ""), /permission.lab/i, f);
   });

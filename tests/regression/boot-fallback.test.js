@@ -7,7 +7,7 @@
  * fixed 900 ms — on ANY origin, and it never went away. A cold load of the 39-module app over a real network
  * (GitHub Pages, Android on mobile data, localhost with latency) takes longer than that, so people saw the
  * overlay on top of a working page. These tests run the REAL shipped script inside a Node `vm` sandbox with a fake
- * document/location and a controllable clock, against: file://, https://husseinammr.github.io/linux-security-lab/,
+ * document/location and a controllable clock, against: file://, https://husseinammar-cy.github.io/linux-security-lab/,
  * http://localhost:3000 and http://localhost:8080 (plus a few other http(s) origins).
  *
  * LPL_BOOT_SCRIPT=<path> runs the same tests against another copy of the script — used to prove that these
@@ -23,12 +23,12 @@ const SOURCE = readFileSync(SCRIPT_PATH, "utf8");
 const INDEX = readFileSync(new URL("../../index.html", import.meta.url), "utf8");
 
 const FILE = "file:///home/kali/linux-security-lab/index.html";
-const GITHUB = "https://husseinammr.github.io/linux-security-lab/";
+const GITHUB = "https://husseinammar-cy.github.io/linux-security-lab/";
 const L3000 = "http://localhost:3000/";
 const L8080 = "http://localhost:8080/";
 const HTTP_ORIGINS = [
-  ["GitHub Pages https://husseinammr.github.io/linux-security-lab/", GITHUB],
-  ["GitHub Pages with query and #hash route", "https://husseinammr.github.io/linux-security-lab/index.html?x=1#/terminal"],
+  ["GitHub Pages https://husseinammar-cy.github.io/linux-security-lab/", GITHUB],
+  ["GitHub Pages with query and #hash route", "https://husseinammar-cy.github.io/linux-security-lab/index.html?x=1#/terminal"],
   ["http://localhost:3000", L3000],
   ["http://localhost:8080", L8080],
   ["http://127.0.0.1:5500 (editor live server)", "http://127.0.0.1:5500/index.html"],

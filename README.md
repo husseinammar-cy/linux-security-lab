@@ -25,7 +25,7 @@
 
 **GitHub Developer:**
 
-https://github.com/husseinammr
+https://github.com/husseinammar-cy
 
 ---
 
@@ -335,7 +335,7 @@ https://github.com/husseinammr
 ### الخطوة الأولى: تحميل المشروع
 
 ```bash
-git clone https://github.com/husseinammr/linux-security-lab.git
+git clone https://github.com/husseinammar-cy/linux-security-lab.git
 ```
 
 ### الخطوة الثانية: الدخول إلى المجلد
@@ -516,7 +516,7 @@ npm test
 
 GitHub:
 
-https://github.com/husseinammr
+https://github.com/husseinammar-cy
 
 ---
 
@@ -540,6 +540,6 @@ Developed by **Hussein Ammar**
 
 <div align="center">
 
-**Developed by [Hussein Ammar](https://github.com/husseinammr)** · حسين عمار
+**Developed by [Hussein Ammar](https://github.com/husseinammar-cy)** · حسين عمار
 
 </div>
